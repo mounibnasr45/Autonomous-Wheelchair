@@ -1,0 +1,77 @@
+# Autonomous Wheelchair Configuration File
+
+# Perception Settings
+perception:
+  model: "nvidia/segformer-b0-finetuned-ade-512-512"
+  device: "auto"  # Options: "auto", "cuda", "cpu"
+  navigable_classes: [3]  # floor
+  obstacle_classes: [0, 12, 19, 15]  # wall, person, chair, table
+
+# Camera Settings
+camera:
+  width: 640
+  height: 480
+  fov: 69  # Field of view in degrees
+  near: 0.1  # Minimum depth (meters)
+  far: 10.0  # Maximum depth (meters)
+  offset: [0.3, 0, 0.5]  # [forward, right, up] from wheelchair center
+
+# Control Settings
+control:
+  # Speed limits (m/s)
+  max_speed: 2.5
+  cruise_speed: 2.0
+  slow_speed: 0.8
+  min_speed: 0.1
+  
+  # Safety distances (meters)
+  danger_distance: 0.8
+  caution_distance: 2.0
+  safe_distance: 3.0
+  
+  # Control gains
+  angular_gain: 2.0
+  waypoint_threshold: 0.5
+  goal_threshold: 0.8
+  
+  # PID tuning
+  linear_pid:
+    kp: 1.0
+    ki: 0.1
+    kd: 0.05
+  
+  angular_pid:
+    kp: 2.0
+    ki: 0.2
+    kd: 0.1
+  
+  # Emergency stop
+  emergency_stop_enabled: true
+  collision_stop_time: 2.0  # seconds
+
+# Planning Settings
+planning:
+  map_resolution: 0.15  # Grid cell size (meters)
+  map_size: 60.0  # Total map size (meters)
+  replan_threshold: 2.0  # Replan if blocked within this distance
+  update_map_interval: 5  # Update map every N frames
+
+# World Model Settings
+world_model:
+  resolution: 0.15
+  size: 60.0
+
+# Scene Understanding Settings
+scene_understanding:
+  min_depth: 0.3
+  max_depth: 8.0
+  angular_bins: 36  # For free space analysis
+  safety_distance: 0.5
+  caution_distance: 1.0
+
+# Simulation Settings
+simulation:
+  gui: true
+  time_step: 0.01
+  wheel_radius: 0.15
+  wheel_base: 0.5

@@ -1,0 +1,24 @@
+# Core Dependencies
+numpy>=1.24.0
+opencv-python>=4.8.0
+
+# Physics Simulation
+pybullet>=3.2.5
+
+# Deep Learning & Vision
+torch>=2.0.0
+torchvision>=0.15.0
+transformers>=4.30.0
+
+# Image Processing
+pillow>=10.0.0
+
+# Configuration
+pyyaml>=6.0
+
+# Optional: Performance
+# scipy>=1.11.0  # For advanced math operations
+
+# Development (optional)
+# pytest>=7.4.0  # For testing
+# matplotlib>=3.7.0  # For visualization
